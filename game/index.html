@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Plot — a little gardening game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <h1>🌻 Sunny Plot</h1>
+    <p class="subtitle">Plant · Water · Harvest · Repeat</p>
+
+    <section class="panel" id="calendar-panel">
+      <h2>📅 Season Calendar</h2>
+      <div id="calendar-grid"></div>
+      <p class="panel-line" id="calendar-status"></p>
+      <p class="panel-line" id="weather-line"></p>
+    </section>
+
+    <section class="panel" id="shop-panel">
+      <h2>🌱 Seed Shop <span class="panel-right" id="seed-total"></span></h2>
+      <p class="hint">Click a card to pick it · right-click to buy one</p>
+      <div id="seed-cards"></div>
+    </section>
+
+    <section class="panel" id="basket-panel">
+      <h2>🧺 Harvest Basket <span class="panel-right" id="basket-summary"></span></h2>
+      <div id="basket-chips"></div>
+    </section>
+
+    <section class="panel" id="quest-panel">
+      <h2>🎯 Quests</h2>
+      <div id="quest-list"></div>
+    </section>
+
+    <section class="panel" id="log-panel">
+      <h2>📖 Garden Log</h2>
+      <div id="log-list"></div>
+    </section>
+
+    <div id="sidebar-buttons">
+      <button id="btn-end-day" class="primary-btn">🌙 End Day (Space)</button>
+      <button id="btn-new-game">↺ New Game</button>
+      <button id="btn-sound">🔊 Sound</button>
+    </div>
+    <p class="keys">Keys: 1–5 pick seeds · Q seeds · W watering can · H harvest · Space end day · M mute</p>
+  </aside>
+
+  <main id="stage">
+    <canvas id="game-canvas" width="960" height="640"></canvas>
+    <div id="toolbar">
+      <span id="tool-name"></span>
+      <button class="tool-btn" data-tool="plant">🌱 Plant Seeds (Q)</button>
+      <button class="tool-btn" data-tool="water">🪣 Watering Can (W)</button>
+      <button class="tool-btn" data-tool="harvest">🧺 Harvest (H)</button>
+      <span id="toolbar-tip">Tip: right-click a seed card to buy one. Click a bed to plant, water or harvest.</span>
+    </div>
+    <pre id="selftest-result" style="display:none"></pre>
+  </main>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

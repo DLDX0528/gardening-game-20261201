@@ -1,0 +1,184 @@
+/* Sunny Plot — layout and panel styles. System fonts only, no external resources. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f3ead3;
+  color: #3a2e1e;
+}
+#app { display: flex; height: 100vh; }
+
+/* Sidebar */
+#sidebar {
+  width: 300px;
+  flex: 0 0 300px;
+  height: 100vh;
+  overflow-y: auto;
+  background: #fffaf0;
+  border-right: 3px solid #c8a06a;
+  padding: 8px 10px;
+}
+#sidebar h1 { font-size: 20px; color: #1e5c1e; margin: 2px 0 0; }
+.subtitle { font-size: 11px; color: #7a9a6a; margin: 2px 0 8px; }
+
+/* Panels */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e3d5b8;
+  border-radius: 10px;
+  padding: 5px;
+  margin-bottom: 5px;
+}
+.panel h2 { font-size: 13px; color: #1e5c1e; margin: 0 0 4px; }
+.panel-right { float: right; font-size: 11px; font-weight: normal; color: #7a6a4a; }
+.panel-line { font-size: 13px; margin: 3px 0; }
+.hint { font-size: 11px; color: #8a7a5a; margin: 0 0 5px; }
+
+/* Season calendar */
+#calendar-grid { display: flex; gap: 4px; }
+.season-cell {
+  flex: 1;
+  text-align: center;
+  border: 1px solid #e3d5b8;
+  border-radius: 8px;
+  padding: 4px 2px;
+  background: #fffdf6;
+}
+.season-cell.current { background: #ffe9a8; border-color: #e8b64c; font-weight: bold; }
+.season-emoji { font-size: 13px; }
+.season-name { font-size: 11px; }
+.season-status { font-size: 10px; color: #7a6a4a; }
+
+/* Seed shop */
+#seed-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.seed-card {
+  border: 1px solid #e3d5b8;
+  border-radius: 8px;
+  padding: 2px 6px;
+  text-align: center;
+  cursor: pointer;
+  background: #fffdf6;
+}
+.seed-card:hover { border-color: #7cc47c; }
+.seed-card.selected {
+  border-color: #2e8b2e;
+  background: #e2f5d5;
+  box-shadow: 0 0 0 2px rgba(46, 139, 46, 0.35);
+}
+.seed-emoji { font-size: 15px; }
+.seed-name { font-size: 11px; font-weight: bold; }
+.seed-meta { font-size: 10px; color: #6a5a3a; }
+
+/* Harvest basket */
+#basket-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.basket-chip {
+  background: #fdf3d8;
+  border: 1px solid #e3d5b8;
+  border-radius: 7px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+/* Quests */
+.quest-row {
+  background: #f0f4ff;
+  border-radius: 7px;
+  padding: 3px 6px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.quest-row.claimed { opacity: 0.55; }
+.claim-btn {
+  background: #e8b64c;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: bold;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+/* Log */
+.log-line {
+  font-size: 11px;
+  color: #6a7a5a;
+  padding: 2px 0;
+  border-bottom: 1px dashed #e3d5b8;
+}
+.log-line:last-child { border-bottom: none; }
+
+/* Sidebar buttons */
+#sidebar-buttons { display: flex; gap: 5px; margin: 6px 0; }
+#sidebar-buttons button {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid #c8a06a;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+}
+#sidebar-buttons .primary-btn {
+  background: #2e7d32;
+  color: #ffffff;
+  font-weight: bold;
+  border-color: #2e7d32;
+}
+.keys { font-size: 10px; color: #8a7a5a; margin: 4px 0; }
+
+/* Stage */
+#stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #f3ead3;
+  padding: 8px;
+  min-width: 0;
+}
+#game-canvas {
+  width: 960px;
+  height: 640px;
+  max-width: 100%;
+  border: 3px solid #8a5a28;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(90, 60, 20, 0.25);
+  background: #eaf7d8;
+}
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+#tool-name { font-weight: bold; min-width: 170px; }
+.tool-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #c8a06a;
+  background: #ffffff;
+  cursor: pointer;
+}
+.tool-btn.active {
+  background: #e2f5d5;
+  border-color: #2e8b2e;
+  box-shadow: 0 0 0 2px rgba(46, 139, 46, 0.3);
+}
+#toolbar-tip { font-size: 11px; color: #8a7a5a; max-width: 260px; }
+#selftest-result {
+  background: #ffffff;
+  border: 1px solid #c8a06a;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  max-width: 960px;
+  white-space: pre-wrap;
+}
