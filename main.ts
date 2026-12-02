@@ -4,11 +4,12 @@
 // with buildDossier from vendor/makefun-game.ts. Deterministic: two runs
 // over the same repository write byte-identical outputs.
 
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
 
-const repoRoot = process.cwd();
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 
 const caps = {
@@ -45,8 +46,20 @@ function main(): void {
     cpSync(shotsSrc, shotsOut, { recursive: true });
   }
 
+  // Confirm the copies landed before building the dossier.
+  if (!existsSync(gameOut) || listFilesRecursive(gameOut).length === 0) {
+    throw new Error('game/ did not copy to the output directory');
+  }
+  if (!existsSync(shotsOut)) {
+    throw new Error('screenshots/ did not copy to the output directory');
+  }
+
   const dossier = buildDossier(outDir, caps);
-  writeFileSync(join(outDir, 'dossier.json'), dossier);
+  const dossierPath = join(outDir, 'dossier.json');
+  writeFileSync(dossierPath, dossier);
+  if (statSync(dossierPath).size !== Buffer.byteLength(dossier)) {
+    throw new Error('dossier.json size mismatch after write');
+  }
 
   const gameFiles = listFilesRecursive(gameOut);
   const shotFiles = existsSync(shotsOut)
